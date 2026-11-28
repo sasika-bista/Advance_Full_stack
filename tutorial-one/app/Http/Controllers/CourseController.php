@@ -74,7 +74,7 @@ class CourseController extends Controller
             'fee' => 'required|numeric|min:0',
             'difficulty' => [
                 'required',
-                Rule::in(['Beginner', 'Intermediate', 'Advanced'])
+                Rule::in(['beginner', 'intermediate', 'advanced'])
             ],
             'is_active' => 'boolean',
         ];

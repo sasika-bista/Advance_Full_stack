@@ -1,7 +1,4 @@
-
 <x-layouts.app title="Courses">
-
-@section('content')
 
     <h1>Courses</h1>
 
@@ -9,7 +6,7 @@
         Create Course
     </a>
 
-    <table >
+    <table>
         <thead>
             <tr>
                 <th>ID</th>
@@ -31,15 +28,9 @@
                     <td>{{ number_format($course->fee, 2) }}</td>
                     <td>{{ $course->difficulty }}</td>
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
-
                     <td>
-                        <a href="{{ route('courses.show', $course) }}">
-                            View
-                        </a>
-
-                        <a href="{{ route('courses.edit', $course) }}">
-                            Edit
-                        </a>
+                        <a href="{{ route('courses.show', $course) }}">View</a>
+                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
 
                         <x-delete-form
                             :action="route('courses.destroy', $course)"
@@ -54,4 +45,4 @@
         </tbody>
     </table>
 
-</x-layouts.app >
+</x-layouts.app>
