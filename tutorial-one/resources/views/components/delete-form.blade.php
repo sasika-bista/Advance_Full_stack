@@ -1,18 +1,15 @@
 
-@props(['name', 'label', 'type' => 'text', 'value' => ''])
+@props(['action'])
 
-<div class="form-group">
-    <label for="{{ $name }}">{{ $label }}</label>
+<form
+    action="{{ $action }}"
+    method="POST"
+    onsubmit="return confirm('Are you sure you want to delete this record?')"
+>
+    @csrf
+    @method('DELETE')
 
-    <input
-        type="{{ $type }}"
-        id="{{ $name }}"
-        name="{{ $name }}"
-        value="{{ old($name, $value) }}"
-        {{ $attributes }}
-    >
-
-    @error($name)
-        <p class="error">{{ $message }}</p>
-    @enderror
-</div>
+    <button type="submit" class="btn">
+        Delete
+    </button>
+</form>

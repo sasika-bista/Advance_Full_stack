@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\StudentController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\AuthController;
 Route::get('/', function () {
 return view('student');
 });
+
 Route::resource('students', StudentController::class);
 Route::resource('courses', CourseController::class);
 Route::get('/login', [AuthController::class, 'showLogin'])

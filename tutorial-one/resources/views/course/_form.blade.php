@@ -36,12 +36,12 @@
     <label for="difficulty">Difficulty</label>
 
     <select id="difficulty" name="difficulty">
-        @foreach(['Easy', 'Medium', 'Hard'] as $level)
+        @foreach(['beginner', 'intermediate', 'advanced'] as $level)
             <option
                 value="{{ $level }}"
-                @selected(old('difficulty', $course->difficulty) === $level)
+                @selected(old('difficulty', $course->difficulty ?? 'beginner') === $level)
             >
-                {{ $level }}
+                {{ ucfirst($level) }}
             </option>
         @endforeach
     </select>
