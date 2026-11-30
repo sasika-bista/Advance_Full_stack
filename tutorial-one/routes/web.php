@@ -1,23 +1,38 @@
+
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\CourseController;
-use illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 
+// Public routes
 Route::get('/', function () {
-return view('student');
+    return view('student');
 });
-Route::resource('students', StudentController::class);
-Route::resource('courses', CourseController::class);
+
+// Authentication routes
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])
+    ->name('login.submit');
 
-Route::get('/register', [AuthController::class, 'showRegister']);
+Route::get('/register', [AuthController::class, 'showRegister'])
+    ->name('register');
 
-Route::post('/register', [AuthController::class, 'register']);
+Route::post('/register', [AuthController::class, 'register'])
+    ->name('register.submit');
 
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth');
+// Protected routes
+Route::middleware('auth')->group(function () {
+
+    Route::resource('students', StudentController::class);
+
+    Route::resource('courses', CourseController::class);
+
+    Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+});

@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use App\Models\Course;
 class Course extends Model
 {
     protected $fillable = [
@@ -21,5 +21,10 @@ class Course extends Model
             'is_active' => 'boolean',
             'fee' => 'decimal:2',
         ];
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }
