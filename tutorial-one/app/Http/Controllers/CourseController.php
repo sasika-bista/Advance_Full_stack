@@ -25,6 +25,7 @@ class CourseController extends Controller
         $course = Course::create(
             $request->validate($this->rules())
         );
+        $request->user()->courses()->create($validated);
 
         return redirect()
             ->route('courses.index')
