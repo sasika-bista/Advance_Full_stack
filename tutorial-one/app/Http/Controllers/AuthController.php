@@ -17,4 +17,21 @@ class AuthController extends Controller
     {
         return view('auth.register');
     }
+
+    public function register(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|confirmed|min:8',
+        ]);
+
+        $user = User::create($validated);
+
+        Auth::login($user);
+
+        $request->session()->regenerate();
+
+        return redirect('/courses');
+    }
 }
