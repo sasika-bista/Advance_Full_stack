@@ -7,7 +7,11 @@
     @endif
 
     <a href="/students/create">Create Student</a>
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
 
+        <button type="submit">Logout</button>
+    </form>
     <table border="1" cellpadding="10">
 
         <thead>
