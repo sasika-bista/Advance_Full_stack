@@ -10,9 +10,10 @@ class CourseController extends Controller
 {
     public function index()
     {
-        return view('course.list', [
-            'courses' => Course::all()
-        ]);
+        $courses = $request->user()->role === 'admin'
+            ? Course::latest()->get()
+            : $request->user()->courses()->latest()->get();
+        return view('courses.index', compact('courses'));
     }
 
     public function create()
