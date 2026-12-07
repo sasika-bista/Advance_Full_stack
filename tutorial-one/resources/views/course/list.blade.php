@@ -58,6 +58,7 @@
 <script>
     const searchInput = document.querySelector('#course-search');
     const courseResults = document.querySelector('#course-results');
+    let controller;
 
     async function searchCourses(search) {
 
@@ -65,11 +66,23 @@
             search: search
         });
 
-        try {
-            const response = await fetch(`/courses/search?${params}`);
+        
+        if (controller) {
+            controller.abort();
+        }
 
+        
+        controller = new AbortController();
+
+        try {
+
+            const response = await fetch(`/courses/search?${params}`, {
+                signal: controller.signal
+            });
+
+           
             if (!response.ok) {
-                throw new Error(`Server responded with: ${response.status}`);
+                throw new Error(`Server error: ${response.status}`);
             }
 
             const courses = await response.json();
@@ -81,9 +94,16 @@
             });
 
         } catch (error) {
-            console.error('Error occurred:', error);
+
+            
+            if (error.name === 'AbortError') {
+                return;
+            }
+
+            console.error('Search failed:', error);
         }
     }
+
     let searchTimeout;
     searchInput.addEventListener('input', function() {
         clearTimeout(searchTimeout);
