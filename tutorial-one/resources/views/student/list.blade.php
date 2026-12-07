@@ -65,7 +65,8 @@
         let currentStudentPage = 1;
         let lastStudentPage = 1;
         let studentController = null;
-
+        let studentSearchTimeout;
+        
         async function loadStudents(page = 1) {
             const search = document.querySelector('#student-search').value;
 
@@ -164,6 +165,14 @@
             if (currentStudentPage > 1) {
                 loadStudents(currentStudentPage - 1);
             }
+        });
+
+        document.querySelector('#student-search').addEventListener('input', function () {
+            clearTimeout(studentSearchTimeout);
+
+            studentSearchTimeout = setTimeout(() => {
+                loadStudents(1);
+            }, 500);
         });
     </script>
 

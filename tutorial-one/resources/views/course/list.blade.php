@@ -89,6 +89,15 @@
 
             courseResults.innerHTML = '';
 
+            if (courses.length === 0) {
+                courseResults.innerHTML = `
+                    <tr>
+                        <td colspan="7">No courses found.</td>
+                    </tr>
+                `;
+                return;
+            }
+
             courses.forEach(course => {
                 courseResults.innerHTML += buildTableRow(course);
             });
