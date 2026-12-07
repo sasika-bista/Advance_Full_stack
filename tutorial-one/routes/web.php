@@ -8,7 +8,7 @@ use App\Http\Controllers\AuthController;
 
 // Public routes
 Route::get('/', function () {
-    return view('student');
+    return view('students');
 });
 
 // Authentication routes
@@ -33,5 +33,8 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
+
+    Route::get("courses/search",[CourseController::class,"search"])
+    ->name("course.search");
 
 });
