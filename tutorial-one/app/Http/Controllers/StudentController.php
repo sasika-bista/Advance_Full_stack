@@ -79,7 +79,6 @@ class StudentController extends Controller
     public function data(Request $request)
     {
         $search = $request->input('search');
-
         $page = $request->input('page', 1);
 
         $perPage = 10;
