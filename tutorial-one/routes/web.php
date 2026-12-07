@@ -26,7 +26,10 @@ Route::post('/register', [AuthController::class, 'register'])
 
 // Protected routes
 Route::middleware('auth')->group(function () {
-
+    
+    Route::get("courses/search",[CourseController::class,"search"])
+    ->name("course.search");
+    
     Route::resource('students', StudentController::class);
 
     Route::resource('courses', CourseController::class);
@@ -34,7 +37,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
-    Route::get("courses/search",[CourseController::class,"search"])
-    ->name("course.search");
 
 });
