@@ -65,6 +65,43 @@
         let currentStudentPage = 1;
         let lastStudentPage = 1;
         let studentController = null;
+
+        async function loadStudents(page = 1) {
+            const search = document.querySelector('#student-search').value;
+
+            const params = new URLSearchParams({
+                search: search,
+                page: page
+            });
+
+            const url = `/students/data?${params}`;
+
+            // Cancel the previous request if one exists
+            if (studentController) {
+                studentController.abort();
+            }
+
+            studentController = new AbortController();
+
+            try {
+                const response = await fetch(url, {
+                    signal: studentController.signal
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch students');
+                }
+
+                const data = await response.json();
+
+                // We'll render the students here next
+
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    console.error(error);
+                }
+            }
+        }
     </script>
 
 </x-layouts.app>
