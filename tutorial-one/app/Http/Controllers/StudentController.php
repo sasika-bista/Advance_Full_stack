@@ -10,8 +10,7 @@ class StudentController extends Controller
 {
     public function index()
     {
-
-        return view('students.index');
+        return view('student.list');
     }
 
     public function show(Student $student)
