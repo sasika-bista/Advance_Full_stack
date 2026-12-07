@@ -6,6 +6,16 @@
         Create Course
     </a>
 
+    <div class="form-group">
+        <label for="course-search">Search Courses</label>
+
+        <input
+            type="search"
+            id="course-search"
+            placeholder="Search by Course name..."
+        >
+    </div>
+
     <table>
         <thead>
             <tr>
@@ -19,7 +29,7 @@
             </tr>
         </thead>
 
-        <tbody>
+        <tbody id="course-results">
             @forelse($courses as $course)
                 <tr>
                     <td>{{ $course->id }}</td>

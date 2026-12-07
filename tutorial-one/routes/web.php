@@ -32,7 +32,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('courses', CourseController::class);
 
     Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
     ->name('logout');
 
 });
