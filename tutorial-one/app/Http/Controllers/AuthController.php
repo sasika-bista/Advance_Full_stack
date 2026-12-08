@@ -10,16 +10,21 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        return view('auth.login');
+        return view('auth.login'); 
+        // open  login page
     }
 
     public function login(Request $request)
     {
+        // validate gareko
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required',
         ]);
 
+        // auth attempt is laravel authentication method
+        // Finds the user matching the provided email.
+        
         if (Auth::attempt($credentials)) {
 
             $request->session()->regenerate();

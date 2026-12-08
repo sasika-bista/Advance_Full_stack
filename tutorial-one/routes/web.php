@@ -8,7 +8,7 @@ use App\Http\Controllers\AuthController;
 
 // Public routes
 Route::get('/', function () {
-    return view('student');
+    return view('students');
 });
 
 // Authentication routes
@@ -26,13 +26,18 @@ Route::post('/register', [AuthController::class, 'register'])
 
 // Protected routes
 Route::middleware('auth')->group(function () {
+    
+    Route::get("courses/search",[CourseController::class,"search"])
+    ->name("course.search");
 
+    Route::get('/students/data', [StudentController::class, 'data'])
+    ->name('students.data');
+    
     Route::resource('students', StudentController::class);
 
     Route::resource('courses', CourseController::class);
 
     Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
     ->name('logout');
 
 });
