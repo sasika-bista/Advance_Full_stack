@@ -16,7 +16,7 @@
         <x-navbar />
         
 
-        <main class="flex-1 w-full border-2 p-5">
+        <main class="flex-1 w-full p-5">
             <x-alert />
 
             {{ $slot }}
