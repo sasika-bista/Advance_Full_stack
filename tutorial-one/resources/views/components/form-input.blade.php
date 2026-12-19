@@ -7,7 +7,7 @@
 ])
 
 <div class="form-group">
-    <label for="{{ $name }}">{{ $label }}</label>
+    <label for="{{ $name }}">{{ $label }}hi</label>
 
     <input
         type="{{ $type }}"
