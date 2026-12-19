@@ -35,7 +35,7 @@
 
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit">Log Out</button>
+                    <button type="submit" class="text-[#C8B6FF] bg-[#5B21B6] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#4C1D95] hover:text-white cursor-pointer">Log Out</button>
                 </form>
             @endauth
 
@@ -69,7 +69,7 @@
             <form action="{{ route('logout') }}" method="POST" style="display: inline;">
                 @csrf
 
-                <button type="submit" class="text-[#C8B6FF] bg-[#5B21B6] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#4C1D95] hover:text-white cursor-pointer" style="margin-left: 20px;">Log Out</button>
+                <button type="submit" class="text-[#C8B6FF] bg-[#5B21B6] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#4C1D95] hover:text-white cursor-pointer" >Log Out</button>
             </form>
         @endauth
     </div>

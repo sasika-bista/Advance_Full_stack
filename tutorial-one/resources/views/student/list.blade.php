@@ -6,12 +6,8 @@
         <p>{{ session('success') }}</p>
     @endif
 
-    <a href="/students/create">Create Student</a>
-    <form action="{{ route('logout') }}" method="POST">
-        @csrf
+    <a href="/students/create" class="text-white w-fit bg-[#2a22c6] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#4322c6] hover:text-white cursor-pointer">Create Student</a>
 
-        <button type="submit">Logout</button>
-    </form>
     <div class="form-group">
         <label for="student-search">Search Students</label>
 
@@ -131,7 +127,7 @@
                         <td>${student.email}</td>
                         <td>${student.phone ?? ''}</td>
                         <td>
-                            <a href="/students/${student.id}">View</a>
+                            <a href="/students/${student.id}"  >View</a>
                             <a href="/students/${student.id}/edit">Edit</a>
                         </td>
                     </tr>

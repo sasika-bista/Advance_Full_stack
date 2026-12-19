@@ -2,7 +2,7 @@
 
     <h1>Courses</h1>
 
-    <a href="{{ route('courses.create') }}" class="btn">
+    <a href="{{ route('courses.create') }}" class="text-white w-fit bg-[#2a22c6] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#4322c6] hover:text-white cursor-pointer">
         Create Course
     </a>
 
@@ -38,9 +38,9 @@
                     <td>{{ number_format($course->fee, 2) }}</td>
                     <td>{{ $course->difficulty }}</td>
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
-                    <td>
-                        <a href="{{ route('courses.show', $course) }}">View</a>
-                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
+                    <td class=" flex flex-col gap-2 md:flex-row">
+                        <a href="{{ route('courses.show', $course) }}" class="text-[white] w-fit bg-[#C8B6FF] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#4C1D95] hover:text-white cursor-pointer">View</a>
+                        <a href="{{ route('courses.edit', $course) }}" class="text-[white] w-fit bg-[#C8B6FF] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#4C1D95] hover:text-white cursor-pointer">Edit</a>
 
                         <x-delete-form
                             :action="route('courses.destroy', $course)"
@@ -146,7 +146,7 @@
                         <input type="hidden" name="_token" value="${csrfToken}">
                         <input type="hidden" name="_method" value="DELETE">
 
-                        <button type="submit" class="btn">Delete</button>
+                        <button type="submit" class="text-white w-fit bg-[#2a22c6] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#4322c6] hover:text-white cursor-pointer">Delete</button>
                     </form>
                 </td>
             </tr>
