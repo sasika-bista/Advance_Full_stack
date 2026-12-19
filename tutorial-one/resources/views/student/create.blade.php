@@ -1,16 +1,17 @@
+
 <x-layouts.app title="create Students">
 
-    <h1>Create Student</h1>
+    <h1 class="text-2xl font-bold text-gray-800 mb-5">Create Student</h1>
 
-    <form action="/students" method="POST">
+    <form action="/students" method="POST" class="space-y-4">
 
         @csrf
 
         @if($errors->any())
-            <div>
-                <h3>Please fix the following errors:</h3>
+            <div class="rounded-md border border-red-300 bg-red-50 p-4 text-red-600">
+                <h3 class="font-semibold">Please fix the following errors:</h3>
 
-                <ul>
+                <ul class="list-disc pl-5 mt-2">
                     @foreach($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -19,63 +20,67 @@
         @endif
 
         <div>
-            <label for="name">Name</label>
+            <label for="name" class="block mb-1 text-sm font-medium text-gray-700">
+                Name
+            </label>
             <input
                 type="text"
                 id="name"
                 name="name"
                 value="{{ old('name') }}"
+                class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
         </div>
 
-        <br>
-
         <div>
-            <label for="email">Email</label>
+            <label for="email" class="block mb-1 text-sm font-medium text-gray-700">
+                Email
+            </label>
             <input
                 type="email"
                 name="email"
                 id="email"
                 value="{{ old('email') }}"
+                class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
         </div>
 
-        <br>
-
         <div>
-            <label for="phone">Phone</label>
+            <label for="phone" class="block mb-1 text-sm font-medium text-gray-700">
+                Phone
+            </label>
             <input
                 type="text"
                 name="phone"
                 id="phone"
                 value="{{ old('phone') }}"
+                class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
         </div>
 
-        <br>
-
         <div>
-            <label for="address">Address</label>
+            <label for="address" class="block mb-1 text-sm font-medium text-gray-700">
+                Address
+            </label>
             <textarea
                 name="address"
                 id="address"
+                class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >{{ old('address') }}</textarea>
         </div>
 
-        <br>
-
         <div>
-            <label for="date_of_birth">Date Of Birth</label>
+            <label for="date_of_birth" class="block mb-1 text-sm font-medium text-gray-700">
+                Date Of Birth
+            </label>
             <input
                 type="date"
                 name="date_of_birth"
                 id="date_of_birth"
                 value="{{ old('date_of_birth') }}"
+                class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
         </div>
-
-        <br>
-
 
         <div class="flex flex-col md:flex-row gap-2 items-end mt-5">
             <button type="submit" class="text-white w-fit bg-[#2a22c6] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#4322c6] hover:text-white cursor-pointer">Create Student</button>
