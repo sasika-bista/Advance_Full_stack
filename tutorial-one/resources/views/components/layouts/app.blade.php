@@ -12,11 +12,11 @@
 </head>
 <body>
 
-    <div class="max-w-screen h-screen border-2 bg-[#FFD6FF]/50 flex flex-col items-center justify-center">
+    <div class="max-w-screen min-h-screen max-h-fit border-2 bg-[#FFD6FF]/50 flex flex-col items-center justify-center">
         <x-navbar />
         
 
-        <main class="flex-1 w-full p-5">
+        <main class="flex-1 w-full min-h-screen p-5">
             <x-alert />
 
             {{ $slot }}
