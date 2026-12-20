@@ -15,7 +15,7 @@
     @endif
 
     <div class="mb-5">
-        <a href="/students/create" class="text-white w-fit bg-[#2a22c6] flex items-center border-2 border-[#A78BFA] px-5 py-2 rounded-lg hover:bg-[#4322c6] hover:text-white cursor-pointer">
+        <a href="/students/create" class="text-white w-fit bg-[#94a0f9] flex items-center border-2 border-[#A78BFA] px-5 py-2 rounded-lg hover:bg-[#747ec9] hover:text-white cursor-pointer">
             Create Student
         </a>
     </div>

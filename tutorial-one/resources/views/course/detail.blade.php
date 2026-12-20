@@ -51,7 +51,7 @@
     </div>
 
     <div class="flex flex-col gap-2 items-end mt-10">
-        <a href="{{ route('courses.edit', $course) }}" class="text-white w-fit bg-[#2a22c6] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#4322c6] hover:text-white cursor-pointer">
+        <a href="{{ route('courses.edit', $course) }}" class="text-white w-fit bg-[#94a0f9] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#747ec9] hover:text-white cursor-pointer">
             Edit Course
         </a>
 

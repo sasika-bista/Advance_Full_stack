@@ -9,7 +9,7 @@
     </div>
 
     <div class="mb-5">
-        <a href="{{ route('courses.create') }}" class="text-white w-fit bg-[#2a22c6] flex items-center border-2 border-[#A78BFA] px-5 py-2 rounded-lg hover:bg-[#4322c6] hover:text-white cursor-pointer">
+        <a href="{{ route('courses.create') }}" class="text-white w-fit bg-[#94a0f9] flex items-center border-2 border-[#A78BFA] px-5 py-2 rounded-lg hover:bg-[#747ec9] hover:text-white cursor-pointer">
             Create Course
         </a>
     </div>
@@ -185,7 +185,7 @@
                                 <input type="hidden" name="_token" value="${csrfToken}">
                                 <input type="hidden" name="_method" value="DELETE">
 
-                                <button type="submit" class="text-white w-fit bg-[#2a22c6] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#4322c6] hover:text-white cursor-pointer">
+                                <button type="submit" class="text-white w-fit bg-[#94a0f9] flex items-center border-2 border-[#A78BFA] px-5 py-1 rounded-lg hover:bg-[#747ec9] hover:text-white cursor-pointer">
                                     Delete
                                 </button>
                             </form>
